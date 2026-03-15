@@ -1,0 +1,86 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(to right, rgb(80, 80, 151), rgb(98, 187, 216));
+  color: #fff;
+}
+
+
+header {
+  background-color: #000;
+  padding: 1.5em 0;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  font-family: 'Georgia', serif;
+  font-size: 3em;
+  letter-spacing: 2px;
+}
+
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2em;
+  padding: 2em;
+}
+
+
+.movie-card {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  padding: 1em;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.movie-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.movie-card h2 {
+  font-family: 'Georgia', serif;
+  font-size: 2em;
+  margin-bottom: 0.5em;
+  color: gold
+}
+
+.movie-card img {
+  width: 100%;
+  max-width: 250px;
+  border: 3px solid #fff;
+  border-radius: 8px;
+  margin-bottom: 1em;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.movie-card img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 15px rgba(255,255,255,0.3);
+}
+
+.movie-card p {
+  font-size: 1em;
+  color: #eee;
+  line-height: 1.4;
+}
+
+
+footer {
+  background-color: #000;
+  text-align: center;
+  padding: 1em 0;
+  margin-top: 2em;
+  font-size: 0.9em;
+  color: #aaa;
+}
