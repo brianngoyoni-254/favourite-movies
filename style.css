@@ -1,44 +1,67 @@
-
+/* Reset */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Body layout */
 body {
   font-family: Arial, Helvetica, sans-serif;
   background: linear-gradient(to right, rgb(80, 80, 151), rgb(98, 187, 216));
   color: #fff;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-
+/* Header */
 header {
   background-color: #000;
   padding: 1.5em 0;
   text-align: center;
   box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 header h1 {
-  font-family: 'Georgia', serif;
+  font-family: Georgia, serif;
   font-size: 3em;
   letter-spacing: 2px;
 }
 
-
-.movie-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2em;
-  padding: 2em;
+/* Main expands */
+main {
+  flex: 1;
 }
 
+/* Grid layout */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2em;
+  padding: 2em 1em; 
+  max-width: 100%; 
+  margin: auto;
+}
 
+/* Movie cards */
 .movie-card {
   background: rgba(0, 0, 0, 0.6);
   border-radius: 10px;
   padding: 1em;
   text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  backdrop-filter: blur(10px);
+
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -48,19 +71,22 @@ header h1 {
 }
 
 .movie-card h2 {
-  font-family: 'Georgia', serif;
-  font-size: 2em;
+  font-family: Georgia, serif;
+  font-size: 1.8em;
   margin-bottom: 0.5em;
-  color: gold
+  color: gold;
 }
 
+/* Images */
 .movie-card img {
   width: 100%;
-  max-width: 250px;
+  height: 350px;
+  object-fit: cover;
   border: 3px solid #fff;
   border-radius: 8px;
   margin-bottom: 1em;
   cursor: pointer;
+
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -69,18 +95,42 @@ header h1 {
   box-shadow: 0 8px 15px rgba(255,255,255,0.3);
 }
 
+/* Text */
 .movie-card p {
   font-size: 1em;
   color: #eee;
   line-height: 1.4;
 }
 
-
+/* Footer */
 footer {
   background-color: #000;
   text-align: center;
   padding: 1em 0;
-  margin-top: 2em;
   font-size: 0.9em;
   color: #aaa;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2em;
+  }
+
+  .movie-grid {
+    padding: 1em;
+    gap: 1.5em;
+  }
+
+  .movie-card h2 {
+    font-size: 1.5em;
+  }
+
+  .movie-card img {
+    height: 250px;
+  }
+
+  .movie-card p {
+    font-size: 0.9em;
+  }
 }
